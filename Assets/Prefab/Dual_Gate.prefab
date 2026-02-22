@@ -260,12 +260,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4caddf1613510b74da8ee5fa0e4248f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gate_ChangeSize
-  operation: 2
+  operation: 1
   value: 2
   label3D: {fileID: 8138057162638529576}
   targetRenderers:
   - {fileID: 8358633581726627127}
   - {fileID: 7938858257997351620}
+  - {fileID: 0}
   autoColor: 1
   addColor: {r: 0.19999999, g: 0.6886033, b: 0.9019608, a: 0.7372549}
   subtractColor: {r: 1, g: 0.25, b: 0.25, a: 1}
@@ -376,7 +377,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: +12
+  m_text: +30
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -825,7 +826,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gate_ChangeSize
   operation: 0
-  value: 12
+  value: 30
   label3D: {fileID: 170796522508865799}
   targetRenderers:
   - {fileID: 2006319233774445917}
@@ -844,6 +845,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6273489187773706411}
+  - component: {fileID: 5515092539689773489}
   m_Layer: 0
   m_Name: Dual_Gate
   m_TagString: Untagged
@@ -871,6 +873,26 @@ Transform:
   - {fileID: 8589925534760625273}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5515092539689773489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7732546238230201569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a59b31e0034a74ab1d6f0ee2ef6352, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MultipleGate
+  gates:
+  - gate: {fileID: 6389833164767032553}
+    operation: 0
+    value: 30
+  - gate: {fileID: 6292974463112617699}
+    operation: 1
+    value: 2
+  disableOtherGatesAfterChoose: 1
 --- !u!1 &8330044235350832610
 GameObject:
   m_ObjectHideFlags: 0
@@ -976,7 +998,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: x2
+  m_text: -2
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
