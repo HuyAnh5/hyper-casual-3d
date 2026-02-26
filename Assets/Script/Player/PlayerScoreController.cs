@@ -1,15 +1,31 @@
-﻿using UnityEngine;
+﻿// PlayerScoreController.cs
+using UnityEngine;
 
 public class PlayerScoreController : MonoBehaviour
 {
-    [Header("Score")]
-    public int startScore = 1;
+    [Header("Player Stats")]
+    [Min(0)] public int startPower = 1;
+    [Min(0)] public int startCount = 1;
 
-    [SerializeField] private int inspectorScore; // debug trong Inspector
-    public int Score { get; private set; }
+    [Header("Caps")]
+    [Min(0)] public int maxPower = 30;
+    [Min(0)] public int maxCount = 15;
+
+    [SerializeField] private int inspectorPower; // debug trong Inspector
+    [SerializeField] private int inspectorCount; // debug trong Inspector
+
+    /// <summary>POWER: vừa là damage/đạn vừa quyết định fire-rate.</summary>
+    public int Power { get; private set; }
+
+    /// <summary>COUNT: số lượng súng/nòng bắn song song.</summary>
+    public int Count { get; private set; }
+
+    // Backward-compat nếu chỗ nào còn đọc Score
+    public int Score => Power;
+
+    public System.Action OnStatsChanged;
 
     [Header("Reset Behavior")]
-    [Tooltip("Reset attempt sẽ đưa scale về scale ban đầu của prefab.")]
     public bool forceRestoreStartScaleOnReset = true;
 
     [Header("Gate Consume Cooldown")]
@@ -28,57 +44,86 @@ public class PlayerScoreController : MonoBehaviour
 #if UNITY_EDITOR
     void OnValidate()
     {
-        inspectorScore = startScore;
+        // Keep debug fields roughly in sync in editor
+        inspectorPower = Mathf.Clamp(startPower, 0, maxPower);
+        inspectorCount = Mathf.Clamp(startCount, 0, maxCount);
     }
 #endif
 
     public void ResetToStart()
     {
-        Score = startScore;
-        inspectorScore = Score;
+        Power = Mathf.Clamp(startPower, 0, maxPower);
+        Count = Mathf.Clamp(startCount, 0, maxCount);
+
+        inspectorPower = Power;
+        inspectorCount = Count;
 
         _nextGateAllowedTime = 0f;
 
         if (forceRestoreStartScaleOnReset)
             transform.localScale = _startLocalScale;
+
+        OnStatsChanged?.Invoke();
     }
 
     /// <summary>
     /// Dùng cho Gate: nếu đang trong cooldown thì sẽ bỏ qua.
     /// Trả về true nếu đã áp dụng thành công.
     /// </summary>
-    public bool TryApplyOp(GateScoreOp op, int value)
+    public bool TryApplyOp(GateScoreOp op, int value, GateStatTarget statTarget)
     {
         if (Time.time < _nextGateAllowedTime) return false;
         _nextGateAllowedTime = Time.time + Mathf.Max(0f, gateConsumeCooldown);
-        ApplyOp(op, value);
+        ApplyOp(op, value, statTarget);
         return true;
     }
 
-    public void ApplyOp(GateScoreOp op, int value)
+    public void ApplyOp(GateScoreOp op, int value, GateStatTarget statTarget)
     {
         value = Mathf.Abs(value);
 
-        int next = Score;
-        switch (op)
+        if (statTarget == GateStatTarget.Power)
         {
-            case GateScoreOp.Add: next = Score + value; break;
-            case GateScoreOp.Subtract: next = Score - value; break;
-            case GateScoreOp.Multiply: next = Score * Mathf.Max(0, value); break;
-            case GateScoreOp.Divide:
-                if (value <= 0) return;
-                next = Mathf.FloorToInt((float)Score / value);
-                break;
+            int next = Power;
+            switch (op)
+            {
+                case GateScoreOp.Add: next = Power + value; break;
+                case GateScoreOp.Subtract: next = Power - value; break;
+                case GateScoreOp.Multiply: next = Power * Mathf.Max(0, value); break;
+                case GateScoreOp.Divide:
+                    if (value <= 0) return;
+                    next = Mathf.FloorToInt((float)Power / value);
+                    break;
+            }
+
+            Power = Mathf.Clamp(next, 0, maxPower);
+            inspectorPower = Power;
+        }
+        else // Count
+        {
+            int next = Count;
+            switch (op)
+            {
+                case GateScoreOp.Add: next = Count + value; break;
+                case GateScoreOp.Subtract: next = Count - value; break;
+                case GateScoreOp.Multiply: next = Count * Mathf.Max(0, value); break;
+                case GateScoreOp.Divide:
+                    if (value <= 0) return;
+                    next = Mathf.FloorToInt((float)Count / value);
+                    break;
+            }
+
+            Count = Mathf.Clamp(next, 0, maxCount);
+            inspectorCount = Count;
         }
 
-        Score = next;
-        inspectorScore = Score;
-
-        if (Score < 0)
+        // ✅ Thua nếu Power <= 0 hoặc Count <= 0
+        if (Power <= 0 || Count <= 0)
         {
             GameManager.I?.OnPlayerDied();
             return;
         }
 
+        OnStatsChanged?.Invoke();
     }
 }

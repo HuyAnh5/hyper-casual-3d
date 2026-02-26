@@ -15,13 +15,15 @@ public class MultipleGate : MonoBehaviour
     [HideLabel]
     public class GateEntry
     {
-        // Dòng 1: Gate
         [LabelText("Gate")]
         [Required]
         [OnValueChanged(nameof(NotifyOwner), true)]
         public Gate_ChangeScore gate;
 
-        // Dòng 2: Operation + Value (nằm chung 1 hàng)
+        [LabelText("Stat")]
+        [OnValueChanged(nameof(NotifyOwner), true)]
+        public GateStatTarget statTarget = GateStatTarget.Power;
+
         [HorizontalGroup("OpRow", Width = 0.55f)]
         [LabelText("Operation")]
         [OnValueChanged(nameof(NotifyOwner), true)]
@@ -43,7 +45,7 @@ public class MultipleGate : MonoBehaviour
     }
 
     [Title("Gates")]
-    [InfoBox("Ấn + để thêm gate. Mỗi entry: kéo Gate_ChangeScore vào rồi chỉnh Operation/Value. Chạm 1 gate -> các gate còn lại bị vô hiệu.")]
+    [InfoBox("Ấn + để thêm gate. Mỗi entry: kéo Gate_ChangeScore vào rồi chỉnh Stat/Operation/Value. Chạm 1 gate -> các gate còn lại bị vô hiệu.")]
     [ListDrawerSettings(Expanded = true, DraggableItems = true, ShowIndexLabels = false, ShowPaging = false)]
     public List<GateEntry> gates = new();
 
@@ -85,6 +87,7 @@ public class MultipleGate : MonoBehaviour
             gates.Add(new GateEntry
             {
                 gate = g,
+                statTarget = g.statTarget,
                 operation = g.operation,
                 value = g.value
             });
@@ -103,25 +106,20 @@ public class MultipleGate : MonoBehaviour
     {
         if (e == null || !e.gate) return;
 
-        // Sync đúng 2 field bạn muốn chỉnh
+        e.gate.statTarget = e.statTarget;
         e.gate.operation = e.operation;
         e.gate.value = e.value;
 
-        // Update text/màu theo logic sẵn có của Gate
         e.gate.RefreshVisual();
     }
-
-    // ====== Group lock logic (được Gate_ChangeScore gọi) ======
 
     public bool TryBeginGateUse(Gate_ChangeScore gate)
     {
         if (!gate) return false;
 
-        // đã chọn 1 gate rồi -> chặn tất cả gate khác
         if (_chosenGate)
             return _chosenGate == gate;
 
-        // tránh 2 gate trigger cùng frame
         if (_pendingGate && _pendingGate != gate)
             return false;
 
@@ -168,7 +166,6 @@ public class MultipleGate : MonoBehaviour
 #if UNITY_EDITOR
     private int _editorSyncHash;
 
-    // Odin gọi mỗi lần vẽ inspector -> mình dùng để phát hiện thay đổi và sync ngay
     [OnInspectorGUI]
     private void EditorLiveSync()
     {
@@ -179,22 +176,17 @@ public class MultipleGate : MonoBehaviour
 
         _editorSyncHash = h;
 
-        // Sync xuống gate + refresh visual
         ApplyAllToGates();
 
-        // Mark dirty để Prefab/Scene lưu thay đổi
         EditorUtility.SetDirty(this);
         for (int i = 0; i < gates.Count; i++)
         {
             var g = gates[i]?.gate;
             if (!g) continue;
             EditorUtility.SetDirty(g);
-
-            // Ghi nhận prefab modifications (khi gate là prefab instance)
             PrefabUtility.RecordPrefabInstancePropertyModifications(g);
         }
 
-        // Nếu đang ở scene (không phải prefab asset) thì mark scene dirty
         if (gameObject.scene.IsValid())
             EditorSceneManager.MarkSceneDirty(gameObject.scene);
     }
@@ -213,10 +205,12 @@ public class MultipleGate : MonoBehaviour
                 {
                     var e = gates[i];
                     int id = (e != null && e.gate) ? e.gate.GetInstanceID() : 0;
+                    int st = (e != null) ? (int)e.statTarget : 0;
                     int op = (e != null) ? (int)e.operation : 0;
                     int val = (e != null) ? e.value : 0;
 
                     h = h * 23 + id;
+                    h = h * 23 + st;
                     h = h * 23 + op;
                     h = h * 23 + val;
                 }

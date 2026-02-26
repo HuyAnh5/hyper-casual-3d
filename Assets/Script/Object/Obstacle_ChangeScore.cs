@@ -5,6 +5,9 @@ public class Obstacle_ChangeScore : MonoBehaviour
 {
     public enum ObstacleOp { Subtract, Divide }
 
+    [Header("Target Stat")]
+    public GateStatTarget statTarget = GateStatTarget.Power;
+
     [Header("Effect")]
     public ObstacleOp operation = ObstacleOp.Subtract;
 
@@ -13,11 +16,9 @@ public class Obstacle_ChangeScore : MonoBehaviour
     public int amount = 1;
 
     [Header("One-time")]
-    [Tooltip("Bật = chỉ ăn 1 lần rồi tắt collider")]
     public bool oneTimeUse = true;
 
     [Header("Optional")]
-    [Tooltip("Nếu true, sau khi kích hoạt sẽ tắt gameobject (ẩn obstacle).")]
     public bool disableObjectAfterUse = false;
 
     private bool _used;
@@ -35,17 +36,15 @@ public class Obstacle_ChangeScore : MonoBehaviour
 
         int val = Mathf.Abs(amount);
 
-        // Apply trực tiếp lên Score (không dùng gate cooldown)
         switch (operation)
         {
             case ObstacleOp.Subtract:
-                stats.ApplyOp(GateScoreOp.Subtract, val);
+                stats.ApplyOp(GateScoreOp.Subtract, val, statTarget);
                 break;
 
             case ObstacleOp.Divide:
-                // tránh chia cho 0
                 if (val <= 0) val = 1;
-                stats.ApplyOp(GateScoreOp.Divide, val);
+                stats.ApplyOp(GateScoreOp.Divide, val, statTarget);
                 break;
         }
 
@@ -53,7 +52,6 @@ public class Obstacle_ChangeScore : MonoBehaviour
         {
             _used = true;
 
-            // tắt collider để chắc chắn không ăn lại
             var cols = GetComponents<Collider>();
             for (int i = 0; i < cols.Length; i++)
                 if (cols[i]) cols[i].enabled = false;
@@ -63,7 +61,6 @@ public class Obstacle_ChangeScore : MonoBehaviour
         }
     }
 
-    // dùng khi bạn reset attempt mà KHÔNG reload scene (optional)
     public void ResetUse()
     {
         _used = false;

@@ -3,9 +3,11 @@
 [DisallowMultipleComponent]
 public class ScorePickup : MonoBehaviour
 {
-    [Header("Score")]
+    [Header("Stat")]
+    public GateStatTarget statTarget = GateStatTarget.Power;
+
     [Min(0)]
-    public int addScore = 1;
+    public int addValue = 1;
 
     [Header("Consume")]
     public bool destroyOnCollect = true;
@@ -30,27 +32,18 @@ public class ScorePickup : MonoBehaviour
         var stats = other.GetComponent<PlayerScoreController>() ?? other.GetComponentInParent<PlayerScoreController>();
         if (!stats) return;
 
-        // + điểm (không dùng gate cooldown)
-        stats.ApplyOp(GateScoreOp.Add, addScore);
+        stats.ApplyOp(GateScoreOp.Add, addValue, statTarget);
 
         _collected = true;
 
-        // tắt collider ngay để không double-trigger
         var cols = GetComponents<Collider>();
         for (int i = 0; i < cols.Length; i++)
             if (cols[i]) cols[i].enabled = false;
 
-        if (destroyOnCollect)
-        {
-            Destroy(gameObject);
-        }
-        else if (disableOnCollect)
-        {
-            gameObject.SetActive(false);
-        }
+        if (destroyOnCollect) Destroy(gameObject);
+        else if (disableOnCollect) gameObject.SetActive(false);
     }
 
-    // optional: nếu bạn reset attempt mà không reload scene
     public void ResetCollect()
     {
         _collected = false;

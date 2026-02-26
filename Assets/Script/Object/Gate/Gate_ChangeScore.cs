@@ -3,10 +3,16 @@ using UnityEngine;
 using Sirenix.OdinInspector;
 
 public enum GateScoreOp { Add, Subtract, Multiply, Divide }
+public enum GateStatTarget { Power, Count }
 
 public class Gate_ChangeScore : MonoBehaviour
 {
     [Title("Gate")]
+    [HorizontalGroup("Core", Width = 0.35f)]
+    [LabelText("Stat")]
+    [OnValueChanged(nameof(RefreshVisual), true)]
+    public GateStatTarget statTarget = GateStatTarget.Power;
+
     [HorizontalGroup("Core", Width = 0.55f)]
     [LabelText("Operation")]
     [OnValueChanged(nameof(RefreshVisual), true)]
@@ -65,24 +71,22 @@ public class Gate_ChangeScore : MonoBehaviour
             targetRenderers = GetComponentsInChildren<Renderer>(true);
     }
 
-    // === public API (MultipleGate gọi) ===
     public void RefreshVisual()
     {
-        // Text
         if (label3D)
         {
+            string prefix = statTarget == GateStatTarget.Power ? "P" : "C";
             label3D.text = operation switch
             {
-                GateScoreOp.Add => $"+{value}",
-                GateScoreOp.Subtract => $"-{value}",
-                GateScoreOp.Multiply => $"x{value}",
-                GateScoreOp.Divide => $"÷{value}",
-                _ => $"+{value}"
+                GateScoreOp.Add => $"{prefix} +{value}",
+                GateScoreOp.Subtract => $"{prefix} -{value}",
+                GateScoreOp.Multiply => $"{prefix} x{value}",
+                GateScoreOp.Divide => $"{prefix} ÷{value}",
+                _ => $"{prefix} +{value}"
             };
             label3D.color = Color.white;
         }
 
-        // Color
         if (!autoColor || targetRenderers == null) return;
 
         Color c = operation switch
@@ -103,8 +107,8 @@ public class Gate_ChangeScore : MonoBehaviour
             if (!mat) continue;
 
             r.GetPropertyBlock(_mpb);
-            if (mat.HasProperty(BaseColorID)) _mpb.SetColor(BaseColorID, c); // URP
-            else if (mat.HasProperty(ColorID)) _mpb.SetColor(ColorID, c);    // Built-in
+            if (mat.HasProperty(BaseColorID)) _mpb.SetColor(BaseColorID, c);
+            else if (mat.HasProperty(ColorID)) _mpb.SetColor(ColorID, c);
             else continue;
 
             r.SetPropertyBlock(_mpb);
@@ -122,7 +126,6 @@ public class Gate_ChangeScore : MonoBehaviour
         _used = false;
         SetCollidersEnabled(true);
     }
-    // =====================================
 
     void SetCollidersEnabled(bool enabled)
     {
@@ -142,7 +145,6 @@ public class Gate_ChangeScore : MonoBehaviour
         var stats = other.GetComponent<PlayerScoreController>() ?? other.GetComponentInParent<PlayerScoreController>();
         if (!stats) return;
 
-        // Nếu có group thì lock theo group. Không có group -> chạy solo.
         _group ??= GetComponentInParent<MultipleGate>();
         bool lockedByGroup = false;
 
@@ -153,18 +155,15 @@ public class Gate_ChangeScore : MonoBehaviour
             lockedByGroup = true;
         }
 
-        // cooldown nằm ở PlayerScoreController
-        if (!stats.TryApplyOp(operation, value))
+        if (!stats.TryApplyOp(operation, value, statTarget))
         {
             if (lockedByGroup) _group.CancelPendingGateUse(this);
             return;
         }
 
-        // Gate này đã dùng -> tự tắt collider
         _used = true;
         SetCollidersEnabled(false);
 
-        // Nếu có group -> commit để tắt các gate khác
         if (lockedByGroup) _group.CommitGateUse(this);
     }
 }

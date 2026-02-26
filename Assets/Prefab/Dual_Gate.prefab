@@ -260,6 +260,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4caddf1613510b74da8ee5fa0e4248f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gate_ChangeSize
+  statTarget: 0
   operation: 1
   value: 2
   label3D: {fileID: 8138057162638529576}
@@ -377,7 +378,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: +30
+  m_text: P +30
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -404,8 +405,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 23
-  m_fontSizeBase: 23
+  m_fontSize: 17.2
+  m_fontSizeBase: 17.2
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -825,6 +826,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4caddf1613510b74da8ee5fa0e4248f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gate_ChangeSize
+  statTarget: 0
   operation: 0
   value: 30
   label3D: {fileID: 170796522508865799}
@@ -887,9 +889,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MultipleGate
   gates:
   - gate: {fileID: 6389833164767032553}
+    statTarget: 0
     operation: 0
     value: 30
   - gate: {fileID: 6292974463112617699}
+    statTarget: 0
     operation: 1
     value: 2
   disableOtherGatesAfterChoose: 1
@@ -998,7 +1002,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: -2
+  m_text: P -2
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1025,8 +1029,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 23
-  m_fontSizeBase: 23
+  m_fontSize: 17.2
+  m_fontSizeBase: 17.2
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

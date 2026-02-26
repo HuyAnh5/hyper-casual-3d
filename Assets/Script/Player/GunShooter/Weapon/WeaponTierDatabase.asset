@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e310501ec273d6c46b24611219f66a31, type: 3}
+  m_Name: WeaponTierDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponTierDatabaseSO
+  tiers:
+  - modelPrefab: {fileID: 9208962619256410372, guid: 06f2646d4027f1f42a392d3a0381252b, type: 3}
+    power: 1
+    displayName: Weapon 1
+    damage: 10
+    shotsPerSecond: 1
+    bulletSpeed: 50
+    poolItemName: Bullet
+  - modelPrefab: {fileID: 3328256348284101877, guid: 4023b7c8c0a37df46976642ffba9d16f, type: 3}
+    power: 2
+    displayName: Weapon 2
+    damage: 10
+    shotsPerSecond: 0.8
+    bulletSpeed: 20
+    poolItemName: Bullet
+  - modelPrefab: {fileID: 5615729825322338158, guid: e5d43dcd4eb8a6e488eb5cf05ccaed9f, type: 3}
+    power: 3
+    displayName: Weapon 3
+    damage: 20
+    shotsPerSecond: 0.7
+    bulletSpeed: 20
+    poolItemName: Bullet
+  - modelPrefab: {fileID: 7533096588255949621, guid: 6f6b5fddf6afd254f9167439283512d1, type: 3}
+    power: 4
+    displayName: Weapon 4
+    damage: 40
+    shotsPerSecond: 1.2
+    bulletSpeed: 20
+    poolItemName: Bullet
+  - modelPrefab: {fileID: 5328255754262571898, guid: fcc77031b306e654da99b4d17196bf33, type: 3}
+    power: 5
+    displayName: Weapon 5
+    damage: 50
+    shotsPerSecond: 1.4
+    bulletSpeed: 20
+    poolItemName: Bullet
+  - modelPrefab: {fileID: 4530821459311793548, guid: d4f7ac17470265245a76b40c89d9fd26, type: 3}
+    power: 6
+    displayName: Weapon 6
+    damage: 80
+    shotsPerSecond: 1
+    bulletSpeed: 20
+    poolItemName: Bullet
+  - modelPrefab: {fileID: 1480885337711680212, guid: 20429f8b86504ba4997ce60e0a12fbdc, type: 3}
+    power: 7
+    displayName: Weapon 7
+    damage: 10
+    shotsPerSecond: 1
+    bulletSpeed: 20
+    poolItemName: Bullet
+  - modelPrefab: {fileID: 4300475061299410079, guid: d5be2cc8b54279d47bd78acb7aa58520, type: 3}
+    power: 8
+    displayName: Weapon 8
+    damage: 10
+    shotsPerSecond: 1
+    bulletSpeed: 20
+    poolItemName: Bullet
+  - modelPrefab: {fileID: 2773987499593610625, guid: 647882a4c84ac53428b0becf397c7976, type: 3}
+    power: 9
+    displayName: Weapon 9
+    damage: 10
+    shotsPerSecond: 1
+    bulletSpeed: 20
+    poolItemName: Bullet
+  - modelPrefab: {fileID: 8439802551380475826, guid: 376554a807351f341956cfc0782ecf01, type: 3}
+    power: 10
+    displayName: Weapon
+    damage: 10
+    shotsPerSecond: 1
+    bulletSpeed: 20
+    poolItemName: Bullet
+  - modelPrefab: {fileID: 1323419132134841683, guid: e3ae1ec065e2b5a46a40f0b6a0f4d24a, type: 3}
+    power: 11
+    displayName: Weapon
+    damage: 10
+    shotsPerSecond: 1
+    bulletSpeed: 20
+    poolItemName: Bullet
